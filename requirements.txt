@@ -1,0 +1,15 @@
+# Python 3.12. For an NVIDIA card install the CUDA build of torch 2.11 first (see pytorch.org).
+torch==2.11.0
+transformers==5.26.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+numpy==2.5.5
+huggingface_hub==2.6.0
+nvidia-ml-py==13.615.71
+psutil==7.2.2
+# only for rebuilding the data, training and evaluation
+scikit-learn==1.9.1
+datasets==5.2.0
+pandas==3.1.2
+indic-nlp-library==0.92
+soundfile==0.14.0

@@ -1,0 +1,20 @@
+{
+ "texts": 60,
+ "median_chars": 1434.5,
+ "threads": 8,
+ "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "lite": {
+  "median_ms": 255.13325002975762,
+  "mean_ms": 414.80872166575864,
+  "p95_ms": 1783.0695599957833,
+  "params_M": 117.657995,
+  "file_MB": 235.340558
+ },
+ "net": {
+  "median_ms": 1309.5059500192292,
+  "mean_ms": 1866.451789997518,
+  "p95_ms": 4313.263399997959,
+  "params_M": 278.817803,
+  "file_MB": 557.661198
+ }
+}

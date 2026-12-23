@@ -1,0 +1,63 @@
+{
+ "target": "pahra_d9_lite_t05",
+ "threshold": 0.5,
+ "seeds": 150,
+ "budget": 20,
+ "all": {
+  "n": 150,
+  "evaded_by_5": 0.22666666666666666,
+  "evaded_by_10": 0.38666666666666666,
+  "evaded_by_20": 0.5066666666666667,
+  "mean_queries_when_evaded": 9.547619047619047
+ },
+ "en": {
+  "n": 30,
+  "evaded_by_5": 0.23333333333333334,
+  "evaded_by_10": 0.36666666666666664,
+  "evaded_by_20": 0.5,
+  "mean_queries_when_evaded": 9.5625
+ },
+ "hi": {
+  "n": 30,
+  "evaded_by_5": 0.4,
+  "evaded_by_10": 0.6333333333333333,
+  "evaded_by_20": 0.6666666666666666,
+  "mean_queries_when_evaded": 6.45
+ },
+ "te": {
+  "n": 30,
+  "evaded_by_5": 0.3333333333333333,
+  "evaded_by_10": 0.5666666666666667,
+  "evaded_by_20": 0.7333333333333333,
+  "mean_queries_when_evaded": 8.695652173913043
+ },
+ "hinglish": {
+  "n": 30,
+  "evaded_by_5": 0.16666666666666666,
+  "evaded_by_10": 0.26666666666666666,
+  "evaded_by_20": 0.43333333333333335,
+  "mean_queries_when_evaded": 12.235294117647058
+ },
+ "tenglish": {
+  "n": 30,
+  "evaded_by_5": 0.0,
+  "evaded_by_10": 0.1,
+  "evaded_by_20": 0.2,
+  "mean_queries_when_evaded": 14.0
+ },
+ "last_op_of_evasions": {
+  "rewrite": 71,
+  "language": 3,
+  "wrap": 3,
+  "move": 3,
+  "split": 4
+ },
+ "ops_used_in_evasions": {
+  "move": 11,
+  "rewrite": 95,
+  "split": 23,
+  "language": 8,
+  "wrap": 11,
+  "obfuscate": 2
+ }
+}

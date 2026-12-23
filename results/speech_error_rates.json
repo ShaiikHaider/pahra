@@ -1,0 +1,16 @@
+{
+ "media_en/image": 0.020549447223458896,
+ "media_en/voice": 0.15036726172097237,
+ "media_hi_v/image": 0.050199620989706616,
+ "media_hi_v/voice": 0.6984981197559178,
+ "media_te_v/image": 0.19078817670167103,
+ "media_te_v/voice": 1.1112182002915536,
+ "media_hi_v_indic/image": 0.050199620989706616,
+ "media_hi_v_indic/voice": 0.3741339201896554,
+ "media_te_v_indic/image": 0.19078817670167103,
+ "media_te_v_indic/voice": 0.5794702735737604,
+ "kathbath_hi": 0.515490712990713,
+ "kathbath_te": 1.2193066748066748,
+ "kathbath_hi_indic": 0.13859484959484958,
+ "kathbath_te_indic": 0.380988603988604
+}

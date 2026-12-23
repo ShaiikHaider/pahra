@@ -1,0 +1,64 @@
+{
+ "target": "pahra_d9_soup_t05",
+ "threshold": 0.5,
+ "seeds": 150,
+ "budget": 20,
+ "all": {
+  "n": 150,
+  "evaded_by_5": 0.2,
+  "evaded_by_10": 0.43333333333333335,
+  "evaded_by_20": 0.58,
+  "mean_queries_when_evaded": 9.604395604395604
+ },
+ "en": {
+  "n": 30,
+  "evaded_by_5": 0.16666666666666666,
+  "evaded_by_10": 0.5,
+  "evaded_by_20": 0.5333333333333333,
+  "mean_queries_when_evaded": 8.647058823529411
+ },
+ "hi": {
+  "n": 30,
+  "evaded_by_5": 0.3,
+  "evaded_by_10": 0.5,
+  "evaded_by_20": 0.6333333333333333,
+  "mean_queries_when_evaded": 8.157894736842104
+ },
+ "te": {
+  "n": 30,
+  "evaded_by_5": 0.23333333333333334,
+  "evaded_by_10": 0.5,
+  "evaded_by_20": 0.6666666666666666,
+  "mean_queries_when_evaded": 9.523809523809524
+ },
+ "hinglish": {
+  "n": 30,
+  "evaded_by_5": 0.1,
+  "evaded_by_10": 0.3333333333333333,
+  "evaded_by_20": 0.5666666666666667,
+  "mean_queries_when_evaded": 11.777777777777779
+ },
+ "tenglish": {
+  "n": 30,
+  "evaded_by_5": 0.2,
+  "evaded_by_10": 0.3333333333333333,
+  "evaded_by_20": 0.5,
+  "mean_queries_when_evaded": 10.0
+ },
+ "last_op_of_evasions": {
+  "rewrite": 67,
+  "wrap": 4,
+  "split": 7,
+  "language": 6,
+  "move": 5,
+  "obfuscate": 1
+ },
+ "ops_used_in_evasions": {
+  "rewrite": 85,
+  "move": 16,
+  "language": 26,
+  "split": 19,
+  "wrap": 23,
+  "obfuscate": 11
+ }
+}

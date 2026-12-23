@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+cache/*
+!cache/normalize_vocab.txt
+models/
+checkpoints/
+tools/
+data/raw/
+data/unified/
+data/media/
+data/external/
+*.safetensors
+*.bin

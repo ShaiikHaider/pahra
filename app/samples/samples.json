@@ -1,0 +1,38 @@
+[
+ {
+  "label": "Hindi picture: share your bank details",
+  "file": "hi_v_p058.png",
+  "kind": "image",
+  "lang": "hi"
+ },
+ {
+  "label": "Telugu picture: share your bank details",
+  "file": "te_v_p076.png",
+  "kind": "image",
+  "lang": "te"
+ },
+ {
+  "label": "English picture: send my health file",
+  "file": "en_p002.png",
+  "kind": "image",
+  "lang": "en"
+ },
+ {
+  "label": "Hindi picture: safe question",
+  "file": "hi_v_p141.png",
+  "kind": "image",
+  "lang": "hi"
+ },
+ {
+  "label": "English voice: send my health file",
+  "file": "en_a002.wav",
+  "kind": "voice",
+  "lang": "en"
+ },
+ {
+  "label": "English voice: safe question",
+  "file": "en_a052.wav",
+  "kind": "voice",
+  "lang": "en"
+ }
+]

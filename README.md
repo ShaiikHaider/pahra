@@ -1,3 +1,5 @@
+<img src="logo.png" alt="Pahra logo: the Hindi letter pa on a guard's shield" width="140">
+
 # Pahra (पहरा): prompt-injection guard for Indian languages
 
 Pahra finds hidden instructions in the text an AI agent reads (emails, web pages, tool results) before the agent obeys them.

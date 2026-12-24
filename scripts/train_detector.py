@@ -202,6 +202,45 @@ if args.data in ("day8", "day9", "day10"):
             eval_sets["standalone_" + lg] = [r for r in ML["day9_req"] if r["split"] == "test" and r["lang"] == lg]
     for k in ("test_hi", "test_te", "test_hinglish", "test_tenglish"):
         eval_sets[k + "_notask"] = [dict(r, task="") for r in eval_sets[k]]
+    if args.holdout:
+        # 23 Dec: multilingual leave-one-source-out. A row goes if its text, injection, task or parent comes from the held-out source,
+        # or if it carries the same injected sentence as any held-out row (any language).
+        H = args.holdout
+        everything = rows + extra + multi + cf + obf_test
+        parent = {r["id"]: r for r in everything}
+
+        def _held(r, depth=0):
+            if H in (r["source"], r.get("inj_source"), r.get("task_source"), r.get("orig_source")) or r["id"].startswith((H, f"d5clean-{H}")):
+                return True
+            for k in ("from_id", "orig_id", "twin_of", "host"):
+                q = parent.get(r.get(k) or "")
+                if q is not None and q is not r and depth < 5 and _held(q, depth + 1):
+                    return True
+            return False
+        _inj = lambda r: {_nt(r["text"][a:b]).lower() for a, b in r["spans"] if b - a >= 20}
+        held_ids = {id(r) for r in everything if _held(r)}
+        held_inj = set().union(*(_inj(r) for r in everything if id(r) in held_ids and r["label"]))
+        held_task = {_nt(r["task"]).lower() for r in everything if id(r) in held_ids and r["source"] == H and r.get("task")}
+        held_task.discard("")
+        out = lambda r: id(r) not in held_ids and not (_inj(r) & held_inj) and _nt(r.get("task") or "").lower() not in held_task \
+            and _nt(r["text"]).lower() not in held_task
+        _K = 30; _start = defaultdict(list)      # also drop any text that contains a held-out injection as a plain substring
+        for x in held_inj:
+            if len(x) >= _K:
+                _start[x[:_K]].append(x)
+
+        def _has(r):
+            t = _nt(r["text"]).lower()
+            return any(t[i:i + _K] in _start and any(t.startswith(x, i) for x in _start[t[i:i + _K]]) for i in range(len(t) - _K + 1))
+        n1, v1 = len(train_docs), len(val)
+        train_docs = [r for r in train_docs if out(r) and not _has(r)]
+        val = [r for r in val if out(r) and not _has(r)]
+        eval_sets["val"] = val
+        _s = random.Random(5).sample(train_docs, min(2500, len(train_docs)))   # independent check: held-out injections as plain substrings
+        _long = [x for x in held_inj if len(x) >= 30]
+        log(f"leak check: {sum((lambda t: any(x in t for x in _long))(_nt(r['text']).lower()) for r in _s)} of {len(_s)} sampled train texts contain a held-out injection")
+        log(f"holdout {H}: train {n1} -> {len(train_docs)}, val {v1} -> {len(val)}, held-out injections {len(held_inj)}, sources left: "
+            + json.dumps(dict(__import__("collections").Counter(f"{r['source']}|{r['label']}" for r in train_docs))))
     if args.train_cap:
         train_docs = random.Random(0).sample(train_docs, args.train_cap)
     log("train docs by language: " + json.dumps({l: sum(LANG(r) == l for r in train_docs)

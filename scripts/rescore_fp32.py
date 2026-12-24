@@ -19,6 +19,9 @@ for l in open(R / "results/day10/d10_soup/preds.jsonl", encoding="utf-8"):
     r = json.loads(l); P.setdefault(r["set"], []).append(r)
 V = ["test_en", "test_hi", "test_te", "test_hinglish", "test_tenglish", "native_hi", "native_te", "native_codemixed", "obf_test_raw"]
 S = ["val"] + V + [f"notinject_{x}" for x in ("en", "hi", "te", "hinglish", "tenglish")] + [f"standalone_{x}" for x in ("en", "hi", "te", "hinglish", "tenglish")]
+import os
+DAY = os.environ.get("FP32_DAY", "day13")   # day14: also keep every score, five main sets only
+if DAY == "day14": S = ["val"] + V[:5]; ROWS = open(R / f"results/day14/rows_fp32_{name}.jsonl", "w", encoding="utf-8")
 class PIG(torch.nn.Module):  # same rebuild as eval_baselines.py
     def __init__(s, d):
         from safetensors.torch import load_file
@@ -46,11 +49,12 @@ for s in S:
         with torch.no_grad(): lg = m(input_ids=ids.cuda(), attention_mask=am.cuda()).logits
         for i, z in zip(c, (lg[:, 1] - lg[:, 0]).tolist()): g[own[i]] = max(g[own[i]], z)
     y = np.array([r["label"] for r in v])
+    if DAY == "day14": ROWS.writelines(json.dumps({"set": s, "id": r["id"], "source": r["source"], "label": r["label"], "m": round(float(x), 5)}) + "\n" for r, x in zip(v, g)); ROWS.flush()
     if s == "val": t1 = float(np.sort(g[y == 0])[-(int(.01 * (y == 0).sum()) + 1)])
     q = {"n": len(v)}
     if 0 < y.sum() < len(y): q["auroc"] = float(auc(y, g))
     if y.sum(): q.update(recall=float((g[y == 1] >= 0).mean()), recall_valthr=float((g[y == 1] > t1).mean()))
     q.update(fa=float((g[y == 0] >= 0).mean()), fa_valthr=float((g[y == 0] > t1).mean())); out[s] = q
     print(time.strftime("%X"), s, {k: round(x, 3) for k, x in q.items()}, flush=True)
-    json.dump(out, open(R / f"results/day13/fp32_{name}.json", "w"), indent=1)
+    json.dump(out, open(R / f"results/{DAY}/fp32_{name}.json", "w"), indent=1)
 print("FP32 DONE", name)
